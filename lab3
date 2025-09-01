@@ -1,0 +1,82 @@
+import random
+
+def probability(event, sample_space):
+    return len(event) / len(sample_space)
+
+print("Choose Sample Space:")
+print("1. Coin Toss")
+print("2. Dice Roll")
+print("3. Colored Balls")
+print("4. Days of the Week")
+print("5. Traffic Light States")
+choice = input("Enter 1, 2, 3, 4 or 5: ")
+
+# Define sample spaces and default events
+if choice == "1":
+    sample_space = {"H", "T"}
+    default_A = {"H"}
+    default_B = {"T"}
+
+elif choice == "2":
+    sample_space = {1, 2, 3, 4, 5, 6}
+    default_A = {2, 4, 6}
+    default_B = {1, 2, 3}
+
+elif choice == "3":
+    sample_space = {"Red", "Blue", "Green", "Yellow"}
+    default_A = {"Red", "Green"}
+    default_B = {"Blue", "Yellow"}
+
+elif choice == "4":
+    sample_space = {"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}
+    default_A = {"Sat","Sun"}
+    default_B = {"Mon","Wed","Fri"}
+
+elif choice == "5":
+    sample_space = {"Red","Yellow","Green"}
+    default_A = {"Red"}
+    default_B = {"Green","Yellow"}
+
+else:
+    print("Invalid choice!")
+    raise SystemExit
+
+print("\nSample Space (S):", sample_space)
+
+# Ask user if they want to define their own event
+use_custom = input("\nDo you want to enter your own event? (y/n): ").lower()
+
+if use_custom == "y":
+    print("Enter elements of your event separated by commas (must be from sample space):")
+    user_input = input("Event E = ")
+    event_E = set(x.strip() for x in user_input.split(",") if x.strip() in map(str, sample_space))
+    print("\nYour Event E:", event_E)
+    print("P(E) =", probability(event_E, sample_space))
+
+else:
+    # Use default events
+    event_A, event_B = default_A, default_B
+    print("\nEvent A:", event_A)
+    print("Event B:", event_B)
+
+    # Probabilities
+    print("\nProbabilities:")
+    print("P(A) =", probability(event_A, sample_space))
+    print("P(B) =", probability(event_B, sample_space))
+
+    # Union and Intersection
+    union_AB = event_A | event_B
+    intersection_AB = event_A & event_B
+    print("\nEvent Operations:")
+    print("A ∪ B (Union):", union_AB, " => P(A ∪ B) =", probability(union_AB, sample_space))
+    print("A ∩ B (Intersection):", intersection_AB, " => P(A ∩ B) =", probability(intersection_AB, sample_space))
+
+# Simulation (10 trials)
+print("\nSimulation:")
+if choice == "2":
+    trials = [random.randint(1, 6) for _ in range(10)]
+elif choice == "1":
+    trials = [random.choice(["H", "T"]) for _ in range(10)]
+else:
+    trials = [random.choice(list(sample_space)) for _ in range(10)]
+print("10 Trials:", trials)
